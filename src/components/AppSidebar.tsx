@@ -11,7 +11,6 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarHeader,
-  useSidebar,
 } from "@/components/ui/sidebar";
 
 const navItems = [
@@ -23,35 +22,24 @@ const navItems = [
 ];
 
 export function AppSidebar() {
-  const { state } = useSidebar();
-  const collapsed = state === "collapsed";
   const location = useLocation();
 
   return (
     <Sidebar collapsible="icon" className="border-r border-border">
       <SidebarHeader className="p-4">
-        {!collapsed && (
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-              <Network className="h-4 w-4 text-primary-foreground" />
-            </div>
-            <div>
-              <h2 className="text-sm font-bold text-foreground tracking-tight">NetGuard</h2>
-              <p className="text-[10px] text-muted-foreground font-mono">IDS Console v2.4</p>
-            </div>
+        <div className="flex items-center gap-2 group-data-[state=collapsed]:gap-0 group-data-[state=collapsed]:justify-center">
+          <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center transition-colors group-data-[state=collapsed]:bg-transparent">
+            <Network className="h-4 w-4 text-primary-foreground transition-colors group-data-[state=collapsed]:text-primary" />
           </div>
-        )}
-        {collapsed && (
-          <div className="flex justify-center">
-            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-              <Network className="h-4 w-4 text-primary-foreground" />
-            </div>
+          <div className="flex flex-col transition-all duration-300 opacity-100 group-data-[state=collapsed]:opacity-0 group-data-[state=collapsed]:w-0 group-data-[state=collapsed]:-translate-x-4">
+            <h2 className="text-sm font-bold text-foreground tracking-tight whitespace-nowrap">NetGuard</h2>
+            <p className="text-[10px] text-muted-foreground font-mono whitespace-nowrap">IDS Console v2.4</p>
           </div>
-        )}
+        </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="text-[10px] uppercase tracking-widest text-muted-foreground">
+          <SidebarGroupLabel className="text-[10px] uppercase tracking-widest text-muted-foreground transition-all duration-300 opacity-100 group-data-[state=collapsed]:opacity-0 group-data-[state=collapsed]:w-0">
             Monitoring
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -66,7 +54,7 @@ export function AppSidebar() {
                       activeClassName="bg-primary/10 text-primary font-medium"
                     >
                       <item.icon className="h-4 w-4 mr-2" />
-                      {!collapsed && <span className="text-sm">{item.title}</span>}
+                      <span className="text-sm whitespace-nowrap transition-all duration-300 opacity-100 group-data-[state=collapsed]:opacity-0 group-data-[state=collapsed]:w-0 group-data-[state=collapsed]:-translate-x-4">{item.title}</span>
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
